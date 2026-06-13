@@ -1,0 +1,224 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+}
+
+html {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+:root {
+    /* --bg-color:#10172a;
+    --bg-button-color:#1E293B;
+    --bg-task-color:#334155;
+    --primary-text-color:#F8FAFC;
+    --delete-color:rgb(182, 13, 13); */
+
+
+    --bg-color:#0D1117;
+    --bg-button-color:#161B22;
+    --bg-task-color:#21262D;
+    --primary-text-color:#E6EDF3;
+    --delete-color:#F85149;
+
+    /* --bg-color: #0B1120;
+    --bg-button-color: #111827;
+    --bg-task-color: #1F2937;
+    --primary-text-color: #F9FAFB;
+    --delete-color: #e04848; */
+
+
+    /* padding colors */
+
+    --nav-padding: 15px 30px;
+    --section-padding: 15px 30px;
+    --padding-s: 5px;
+    --padding-m: 10px;
+    --padding-l: 15px;
+    --padding-xl: 20px;
+    --padding-xxl: 30px;
+
+
+    /* button border radius */
+
+    --button-radius-s: 5px;
+    --button-radius-m: 10px;
+    --button-radius-l: 15px;
+    --button-radius-xl: 20px;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--primary-text-color);
+}
+
+main {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+nav {
+    padding: var(--nav-padding);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background-color:#0d111779;
+
+}
+
+.rightnav:hover{
+    background-color: rgb(88, 195, 0);
+    box-shadow: 0 0 5px #34e803, 
+              0 0 7px #34e803, 
+              0 0 10px #34e803, 
+              0 0 20px #34e803;
+}
+
+
+nav button {
+    background-color: var(--bg-button-color);
+    color: var(--primary-text-color);
+    border: none;
+    outline: none;
+    padding: var(--padding-m) var(--padding-l);
+    border-radius: var(--button-radius-l);
+    cursor: pointer;
+
+}
+
+section {
+    padding: var(--section-padding);
+    display: flex;
+    justify-content: space-between;
+    flex-grow: 1;
+    gap: var(--padding-xxl);
+}
+
+section .task-column {
+    background-color: var(--bg-button-color);
+    flex-grow: 1;
+    width: 100%;
+    padding: var(--padding-m);
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-m);
+    border-radius: var(--button-radius-m);
+    transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+section .task-column.hover-over {
+    border: 2px dashed var(--primary-text-color);
+    scale: 1.05;
+}
+
+section .task-column .heading {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+section .task-column .task {
+    background-color: var(--bg-task-color);
+    padding: var(--padding-m);
+    border-radius: var(--button-radius-m);
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-s);
+    cursor: grab;
+}
+
+section .task-column .task button {
+    color: var(--primary-text-color);
+    background-color: var(--delete-color);
+    align-self: flex-end;
+    padding: var(--padding-s);
+    border-radius: var(--button-radius-s) var(--padding-m);
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+section .task-column .task button:hover{
+     background-color: rgb(88, 195, 0);
+    box-shadow: 0 0 5px #34e803, 
+              0 0 7px #34e803, 
+              0 0 10px #34e803, 
+              0 0 20px #34e803;
+}
+
+.modal {
+    position: fixed;
+    height: 100vh;
+    width: 100vw;
+    top: 0;
+    left: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal .bg {
+    position: absolute;
+    background-color: #161a24ab;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(5px);
+}
+
+.modal .center {
+    background-color: var(--bg-color);
+    padding: var(--padding-xxl);
+    border-radius: var(--button-radius-m);
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-m);
+    z-index: 10;
+}
+
+.modal .center input,
+.modal .center textarea,
+.modal .center select {
+    background-color: var(--bg-task-color);
+    color: var(--primary-text-color);
+    border-radius: var(--button-radius-m);
+    border: none;
+    outline: none;
+    padding: var(--padding-l);
+
+}
+
+.modal .center button {
+    background-color: var(--bg-button-color);
+    color: var(--primary-text-color);
+    border: none;
+    outline: none;
+    padding: var(--padding-s) var(--padding-m);
+    cursor: pointer;
+    border-radius: var(--button-radius-m);
+    width: fit-content;
+    align-self: center;
+}
+
+.modal .center button:hover{
+    background-color: rgb(88, 195, 0);
+    box-shadow: 0 0 5px #34e803, 
+              0 0 7px #34e803, 
+              0 0 10px #34e803, 
+              0 0 20px #34e803;
+}
